@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofertas de pega FA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f2f8fd,#0b1a2e);
+  --card:light-dark(#ffffff,#11243b);
+  --ink:light-dark(#0f2440,#e8f1fa);
+  --mut:light-dark(#4f6178,#9db2c9);
+  --line:light-dark(#d4e3f1,#23395a);
+  --acc:light-dark(#0768be,#5cb8f0);
+  --acc-soft:light-dark(#e0f0fc,#123657);
+  --red:light-dark(#c4271d,#ff6b5e);
+  --red-soft:light-dark(#fde8e5,#3d1f1c);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+a{color:var(--acc);overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.mut{color:var(--mut)}
+
+nav.tabs{background:#0768be;}
+nav.tabs::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#e4103c 0 16.6%,#f28c00 0 33.3%,#f7c600 0 50%,#2ca55a 0 66.6%,#b8744a 0 83.3%,#17a2e7 0)}
+nav.tabs .wrap{display:flex;gap:4px;padding-top:10px}
+nav.tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px;opacity:.75;line-height:1.25}
+@media(max-width:560px){nav.tabs a{flex:1 1 0;text-align:center;font-size:14px;padding:10px 8px}}
+nav.tabs a:hover{opacity:1}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+
+header{padding:28px 0 8px}
+header h1{color:var(--acc);font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.02em}
+header p{margin:10px 0 0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{color:var(--acc);display:block;font:800 30px/1 "Bricolage Grotesque",sans-serif}
+.stat span{font-size:14px;color:var(--mut)}
+.stat.hot b{color:var(--red)}
+
+section{padding:26px 0}
+section>.wrap>h2{font-size:26px;margin-bottom:4px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+
+.pronto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pr{background:var(--red-soft);border:2px solid var(--red);border-radius:14px;padding:14px 16px}
+.pr .when{color:var(--red);font-weight:700;font-size:15px}
+.pr h3{font-size:19px;margin:4px 0 2px}
+.pr p{margin:0;font-size:15px}
+
+.cal{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.cal li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.cal .d{font:800 24px/1 "Bricolage Grotesque",sans-serif}
+.cal .d small{display:block;font:400 13px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-top:3px}
+.cal li.urg .d{color:var(--red)}
+.cal h3{font-size:17px}
+.cal p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+
+.filtros{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.filtros .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filtros input,.filtros select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.filtros input{flex:1 1 240px}
+.filtros select{flex:0 1 220px}
+.filtros label.chk{display:flex;gap:6px;align-items:center;font-size:15px;min-height:46px}
+.filtros button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--red);cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card.urg{border:2px solid var(--red);background:var(--red-soft)}
+.card.cerrada{opacity:.55}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{background:var(--acc-soft);color:var(--acc);font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.reg{background:none;border:1px solid var(--line);color:var(--mut);font-weight:400}
+.card h3{font-size:20px}
+.org{font-weight:700}
+.dato{font-size:15px;margin:0}
+.dato b{font-weight:700}
+.cierre{font-weight:700;font-size:15px}
+.card.urg .cierre{color:var(--red)}
+.cierre.no{font-weight:400;color:var(--mut)}
+.postular{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:4px}
+.pub{font-size:13px;color:var(--mut)}
+.vacio{padding:20px;color:var(--mut)}
+
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.lk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.lk small{display:block;color:var(--mut)}
+
+.recursos{columns:2 340px;column-gap:28px;padding-left:1.1em;margin:0}
+.recursos li{margin:0 0 10px;break-inside:avoid}
+.recursos .t{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="tabs" aria-label="Páginas">
+  <div class="wrap">
+    <a href="index.html" aria-current="page">Consolidado de ofertas</a>
+    <a href="karen.html">Página consolidado Karen Mariángel</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>Ofertas de pega FA</h1>
+    <p class="mut">Todas las ofertas compartidas en el grupo, ordenadas por fecha de cierre. Las que cierran en menos de 3 días salen en rojo. Si un aviso no trae fecha, revísala en el link antes de postular.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section id="sec-pronto" hidden>
+  <div class="wrap">
+    <h2>Cierran pronto</h2>
+    <p class="sub">Cierran hoy, mañana o pasado mañana.</p>
+    <div class="pronto" id="pronto"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Calendario de cierres</h2>
+    <p class="sub">Solo los avisos que indican fecha. Los que ya cerraron no aparecen.</p>
+    <ul class="cal" id="cal"></ul>
+  </div>
+</section>
+
+<div class="filtros">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Buscar cargo, institución, ciudad…" aria-label="Buscar">
+    <select id="area" aria-label="Filtrar por área"></select>
+    <select id="region" aria-label="Filtrar por región"></select>
+    <label class="chk"><input type="checkbox" id="cerradas"> Mostrar cerradas</label>
+    <button type="button" id="limpiar">Limpiar</button>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Todas las ofertas</h2>
+    <p class="sub" id="cuenta"></p>
+    <div class="grid" id="ofertas"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Links sin detalle</h2>
+    <p class="sub">Publicaciones de Instagram, LinkedIn o Facebook que llegaron sin describir el cargo. Hay que abrirlas para ver de qué se trata.</p>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Portales, bancos de CV y recursos</h2>
+    <ul class="recursos" id="recursos"></ul>
+  </div>
+</section>
+
+<footer><div class="wrap" id="pie"></div></footer>
+
+<script>
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+// En rojo lo que cierra en menos de 3 días (hoy, mañana o pasado), igual que en la planilla
+const URGENTE = 2;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Convierte links y correos en enlaces clickeables
+const enlazar = texto => esc(texto)
+  .replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+  .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '$1<a href="mailto:$2">$2</a>');
+
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const fecha = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); };
+const diasHasta = iso => Math.round((fecha(iso) - hoy) / 864e5);
+const textoQuedan = n => n < 0 ? 'cerrada' : n === 0 ? 'cierra hoy' : n === 1 ? 'cierra mañana' : `quedan ${n} días`;
+const fechaCorta = iso => { const f = fecha(iso); return `${DIAS[f.getDay()]} ${f.getDate()} ${MESES[f.getMonth()]}`; };
+
+let datos = null;
+const filtro = { q: '', area: '', region: '', cerradas: false };
+
+function estado(o) {
+  if (!o.cierre) return '';
+  const n = diasHasta(o.cierre);
+  if (n < 0) return 'cerrada';
+  return n <= URGENTE ? 'urg' : '';
+}
+
+function tarjeta(o) {
+  const n = o.cierre ? diasHasta(o.cierre) : null;
+  const regiones = o.regiones.length ? o.regiones : ['Sin región'];
+  const cierre = o.cierre
+    ? `<span class="cierre">Cierre: ${fechaCorta(o.cierre)} · ${textoQuedan(n)}</span>`
+    : '<span class="cierre no">Cierre: no indicado</span>';
+  const dato = (titulo, valor) => valor ? `<p class="dato"><b>${titulo}:</b> ${esc(valor)}</p>` : '';
+  return `<article class="card ${estado(o)}">
+    <div class="meta"><span class="tag">${esc(o.area)}</span>${regiones.map(r => `<span class="tag reg">${esc(r)}</span>`).join('')}</div>
+    <h3>${esc(o.cargo)}</h3>
+    ${o.institucion ? `<div class="org">${esc(o.institucion)}</div>` : ''}
+    ${dato('Lugar', o.lugar)}${dato('Renta', o.renta)}${dato('Jornada', o.jornada)}${dato('Requisitos', o.requisitos)}
+    ${cierre}
+    ${o.postular ? `<div class="postular"><b>Cómo postular:</b> ${enlazar(o.postular)}</div>` : ''}
+    ${o.publicado ? `<span class="pub">Publicado en el grupo el ${fechaCorta(o.publicado)}</span>` : ''}
+  </article>`;
+}
+
+function pasaFiltro(o) {
+  if (filtro.area && o.area !== filtro.area) return false;
+  if (filtro.region) {
+    const regs = o.regiones.length ? o.regiones : ['Sin región'];
+    if (!regs.includes(filtro.region)) return false;
+  }
+  if (!filtro.cerradas && estado(o) === 'cerrada') return false;
+  if (filtro.q) {
+    const todo = [o.cargo, o.institucion, o.lugar, o.area, o.requisitos, o.postular, o.renta, o.regiones.join(' ')].join(' ').toLowerCase();
+    if (!todo.includes(filtro.q.toLowerCase().trim())) return false;
+  }
+  return true;
+}
+
+function dibujarOfertas() {
+  const lista = datos.ofertas.filter(pasaFiltro)
+    .sort((a, b) => (a.cierre || '9999').localeCompare(b.cierre || '9999'));
+  $('ofertas').innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay ofertas con esos filtros.</p>';
+  $('cuenta').textContent = `Mostrando ${lista.length} de ${datos.ofertas.length}. Primero las que tienen fecha de cierre.`;
+}
+
+function iniciar(d) {
+  datos = d;
+  const abiertas = d.ofertas.filter(o => o.cierre && diasHasta(o.cierre) >= 0)
+    .sort((a, b) => a.cierre.localeCompare(b.cierre));
+  const pronto = abiertas.filter(o => diasHasta(o.cierre) <= URGENTE);
+
+  $('stats').innerHTML = [
+    [d.ofertas.length, 'ofertas', ''],
+    [abiertas.length, 'con fecha de cierre vigente', ''],
+    [pronto.length, 'cierran en menos de 3 días', 'hot'],
+    [d.links.length, 'links por revisar', ''],
+  ].map(([n, t, c]) => `<div class="stat ${c}"><b>${n}</b><span>${t}</span></div>`).join('');
+
+  if (pronto.length) {
+    $('sec-pronto').hidden = false;
+    $('pronto').innerHTML = pronto.map(o => `<div class="pr">
+      <div class="when">${textoQuedan(diasHasta(o.cierre))} · ${fechaCorta(o.cierre)}</div>
+      <h3>${esc(o.cargo)}</h3><p>${esc(o.institucion || o.lugar || '')}</p></div>`).join('');
+  }
+
+  $('cal').innerHTML = abiertas.length ? abiertas.map(o => {
+    const f = fecha(o.cierre), n = diasHasta(o.cierre);
+    return `<li class="${n <= URGENTE ? 'urg' : ''}"><div class="d">${f.getDate()} ${MESES[f.getMonth()]}<small>${textoQuedan(n)}</small></div>
+      <div><h3>${esc(o.cargo)}</h3><p>${esc([o.institucion, o.lugar].filter(Boolean).join(' · '))}</p></div></li>`;
+  }).join('') : '<li class="vacio">No hay cierres pendientes.</li>';
+
+  const areas = [...new Set(d.ofertas.map(o => o.area))].sort((a, b) => a.localeCompare(b, 'es'));
+  $('area').innerHTML = '<option value="">Todas las áreas</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
+
+  // Regiones en el orden en que aparecen en el JSON (de norte a sur según el script)
+  const orden = ['Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','Metropolitana',"O'Higgins",'Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
+  const usadas = new Set(d.ofertas.flatMap(o => o.regiones.length ? o.regiones : ['Sin región']));
+  const regiones = [...orden.filter(r => usadas.has(r)), ...(usadas.has('Sin región') ? ['Sin región'] : [])];
+  $('region').innerHTML = '<option value="">Todas las regiones</option>' + regiones.map(r => `<option>${esc(r)}</option>`).join('');
+
+  $('links').innerHTML = d.links.map(l => {
+    const esUrl = /^https?:\/\//.test(l.link);
+    const sitio = esUrl ? new URL(l.link).hostname.replace('www.', '') : '';
+    return `<div class="lk">${esUrl ? `<a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir en ${esc(sitio)} ↗</a>` : esc(l.link)}
+      <small>${l.pista ? esc(l.pista) + ' · ' : ''}${l.publicado ? 'publicado el ' + fechaCorta(l.publicado) : ''}</small></div>`;
+  }).join('');
+
+  $('recursos').innerHTML = d.recursos.map(r =>
+    `<li><span class="t">${esc(r.tipo)}</span><br>${esc(r.que)}<br>${enlazar(r.link)}</li>`).join('');
+
+  const [fa, ha] = (d.actualizado || '').split(' ');
+  $('pie').textContent = fa ? `Actualizado el ${fechaCorta(fa)} a las ${ha}.` : '';
+
+  dibujarOfertas();
+}
+
+$('q').addEventListener('input', e => { filtro.q = e.target.value; dibujarOfertas(); });
+$('area').addEventListener('change', e => { filtro.area = e.target.value; dibujarOfertas(); });
+$('region').addEventListener('change', e => { filtro.region = e.target.value; dibujarOfertas(); });
+$('cerradas').addEventListener('change', e => { filtro.cerradas = e.target.checked; dibujarOfertas(); });
+$('limpiar').addEventListener('click', () => {
+  Object.assign(filtro, { q: '', area: '', region: '', cerradas: false });
+  $('q').value = ''; $('area').value = ''; $('region').value = ''; $('cerradas').checked = false;
+  dibujarOfertas();
+});
+
+fetch('ofertas.json', { cache: 'no-store' })
+  .then(r => r.json())
+  .then(iniciar)
+  .catch(() => {
+    $('ofertas').innerHTML = '<p class="vacio">No se pudo cargar ofertas.json. Si abriste el archivo directo desde tu compu, usa el servidor local que explica el README.</p>';
+  });
+</script>
+</body>
+</html>

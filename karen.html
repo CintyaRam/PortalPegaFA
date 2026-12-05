@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de ofertas FA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: diario serio, útil, sin adornos — tablón de avisos de un semanario
+   IDEA: la página de clasificados de un semanario, con la franja de Chile al costado
+   PICTURE: Chile de norte a sur como franja de regiones con barras de ofertas + calendario de cierres
+   COLOUR and TYPE: blanco, tinta #121212, rojo #e3120b, pizarra #2e6f8e, paneles #e3ecf0; Source Serif 4 + Inter
+   LAYOUT: pestaña roja, titular a lo ancho, cierres y mapa lado a lado, luego avisos en columnas con reglas */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5a6268,#9fb0b9);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#0768be,#5cb8f0);--pn:light-dark(#e0f0fc,#123657);--rule:light-dark(#d4d9dc,#2b3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0;text-wrap:balance;line-height:1.08}
+a{color:var(--sl)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mut{color:var(--mut)}.nowrap{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Barra para volver al consolidado; el resto de la página es la de Karen sin cambios -->
+<nav aria-label="Páginas" style="background:#0768be;border-top:6px solid;border-image:linear-gradient(90deg,#e4103c 0 16.6%,#f28c00 0 33.3%,#f7c600 0 50%,#2ca55a 0 66.6%,#b8744a 0 83.3%,#17a2e7 0) 1;font:700 15px system-ui,sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:10px 18px 0;display:flex;gap:4px">
+    <a href="index.html" style="color:#fff;text-decoration:none;padding:10px 12px;opacity:.75;flex:1 1 0;text-align:center;line-height:1.25">Consolidado de ofertas</a>
+    <a href="karen.html" aria-current="page" style="background:var(--bg,#fff);color:var(--ink,#121212);text-decoration:none;padding:10px 12px;border-radius:10px 10px 0 0;flex:1 1 0;text-align:center;line-height:1.25">Página consolidado Karen Mariángel</a>
+  </div>
+</nav>
+
+<style>
+.tab{display:inline-block;background:#0768be;color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:18px}
+header h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+header p{max-width:68ch;margin:12px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+.stats b{font:700 28px/1 "Source Serif 4",serif;display:block}.stats span{font-size:14px;color:var(--mut)}
+</style>
+<header class="band" style="padding-bottom:8px"><div class="wrap">
+  <div class="tab">Ofertas de pega FA</div>
+  <h1>Mapa de ofertas laborales del chat, con links y fechas de cierre</h1>
+  <p class="mut">Todo lo compartido en el grupo entre el 2 y el 4 de diciembre de 2026. La mayoría de los avisos no traen fecha de cierre en el chat: en esos casos hay que revisarla en el link antes de postular.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.top h2{font-size:24px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cl .d{font:700 26px/1 "Source Serif 4",serif}.cl .d small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--mut);margin-top:4px}
+.cl .urg .d{color:var(--red)}.cl .past{opacity:.5}
+.cl h3{font-size:18px}.cl p{margin:2px 0 0;font-size:14px}
+.left{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;background:var(--pn);margin-left:4px}
+.urg .left{background:var(--red);color:#fff}
+.map{background:var(--pn);padding:16px 16px 12px}
+.map .ns{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
+.rg{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2em;align-items:center;gap:10px;width:100%;min-height:36px;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:2px 4px;border-left:4px solid var(--rule)}
+.rg:hover{background:color-mix(in srgb,var(--sl) 12%,transparent)}
+.rg[aria-pressed=true]{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:600}
+.rg .bar{height:12px;background:var(--sl);min-width:3px}.rg .n{text-align:right;font-variant-numeric:tabular-nums}
+.rg.sep{margin-top:8px}
+</style>
+<section class="band" style="padding-top:20px"><div class="wrap top">
+  <div>
+    <h2>Calendario de cierres</h2>
+    <p class="mut" style="margin:0 0 4px;font-size:14px">Solo los avisos que indican fecha en el chat o en su imagen.</p>
+    <ul class="cl" id="cal"></ul>
+  </div>
+  <div>
+    <h2>Por región, de norte a sur</h2>
+    <p class="mut" style="margin:0 0 10px;font-size:14px">Toca una región para filtrar la lista de abajo.</p>
+    <div class="map"><div class="ns"><span>Norte</span><span>ofertas</span></div><div id="map"></div><div class="ns" style="margin:6px 0 0"><span>Sur</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.ctr{position:sticky;top:0;z-index:5;background:var(--bg);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+@media(max-width:900px){.ctr{position:static}}
+.ctr .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
+#q{flex:1 1 220px;font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#clr{border:0;background:none;color:var(--red);font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+</style>
+<div class="ctr" style="padding:0 max(5vw,16px)"><div class="wrap">
+  <input id="q" type="search" placeholder="Buscar cargo, institución, ciudad…" aria-label="Buscar">
+  <div class="chips" id="chips"></div>
+  <button id="clr" type="button">Limpiar filtros</button>
+</div></div>
+
+<style>
+.list h2{font-size:clamp(24px,3vw,32px);margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.card{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.card .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.card .ar{color:var(--sl);font-weight:600}
+.card h3{font-size:19px;margin:4px 0 2px}
+.card .org{font-weight:500}
+.card .nt{font-size:14px;margin:6px 0 0}
+.card .due{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+.card .due.no{font-weight:400;color:var(--mut)}
+.card .due.urg{color:var(--red)}
+.lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px}
+.lk a{font-weight:600;overflow-wrap:anywhere}
+.cp{word-break:break-all}
+.empty{padding:24px 0;color:var(--mut)}
+.sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+</style>
+<main class="band list"><div class="wrap">
+  <h2>Avisos con detalle</h2>
+  <p class="sub" id="cnt1"></p>
+  <div class="grid" id="g1"></div>
+  <h2 style="margin-top:44px">Links sin detalle en el chat</h2>
+  <p class="sub" id="cnt2">Publicaciones de Instagram, LinkedIn o Facebook que se mandaron sin describir el cargo. Hay que abrirlas para ver de qué se trata y cuándo cierran.</p>
+  <div class="grid" id="g2"></div>
+</div></main>
+
+<style>
+.res{background:var(--pn)}
+.res h2{font-size:24px;margin-bottom:10px}
+.res ul{margin:0;padding-left:1.1em;columns:2 300px;column-gap:40px}.res li{margin:0 0 8px;break-inside:avoid}
+.res p{font-size:14px;max-width:80ch}
+</style>
+<section class="band res"><div class="wrap">
+  <h2>Portales, bancos de CV y recursos</h2>
+  <ul id="res"></ul>
+  <p class="mut">Además circularon adjuntos que no vienen en la exportación del chat (PDF de la VI Feria Laboral, un aviso de Bumeran, bases del concurso de Lo Barnechea, perfil CMMEdu y varias imágenes): esos solo se pueden ver en WhatsApp. Recopilado el 4 de diciembre de 2026 a las 11:00.</p>
+</div></section>
+
+<script>
+{
+const T='Educación',S='Salud',P='Público',C='Comunicaciones',PR='Prevención y minería',TE='Territorio y planificación',AD='Administración y finanzas',O='Otros';
+const R=[['arica','Arica y Parinacota'],['tarapaca','Tarapacá'],['antofagasta','Antofagasta'],['coquimbo','Coquimbo'],['valparaiso','Valparaíso'],['rm','Metropolitana'],['ohiggins',"O'Higgins"],['losrios','Los Ríos'],['loslagos','Los Lagos'],['aysen','Aysén'],['magallanes','Magallanes'],['nacional','Sin región / varias'],['intl','Internacional']];
+const EP='https://www.empleospublicos.cl/pub/convocatorias/convpostularavisoTrabajo.aspx?tipo=convpostularavisoTrabajo&c=0&j=0&i=';
+const CF='https://confinestudio.cl/trabaja/?c=';
+// t cargo, o organización, a área, r región, w lugar, c cierre ISO, ct texto cierre, l links [[texto,url]], k contacto, by quién, f fecha, n nota
+const D=[
+{t:'Asesor/a de Emprendimiento (2 vacantes)',o:'Vía OMIL Puerto Montt',a:O,r:'loslagos',w:'Puerto Montt',c:'2026-12-04',ct:'vie 4 dic, 12:00',l:[['Formulario','https://forms.gle/sFPEsTMnJH4EZhKN7']],by:'Vicente Peña',f:'3 dic',n:'Trabajo Social, técnico en TS o afines. Vivir en la zona (excluyente). $770–800 mil.'},
+{t:'Encargado/a Bodega Materias Primas',o:'Skretting (Nutreco), Planta Pargua',a:O,r:'loslagos',w:'Pargua',c:'2026-12-07',ct:'lun 7 dic',l:[['Postular','https://nutreco.wd3.myworkdayjobs.com/Nutreco_External/job/Pargua/Encargado-Bodega-Materias-Primas_VAC30577-1']],by:'Vicente Peña',f:'2 dic',n:'Técnico superior en logística o afín, 3 años en bodegas, turnos rotativos.'},
+{t:'Contador/a Jefe/a de Contabilidad y Análisis Financiero',o:'Administración General de Fondos del partido',a:AD,r:'nacional',w:'Sede central, presencial',c:'2026-12-08',ct:'8 dic',l:[['Formulario','https://forms.gle/AgaJijyjSHan58Zx6']],by:'Fede',f:'2 dic',n:'Contador auditor + IFRS, 3 años liderando equipos. CV sin datos personales. Ingreso 4 ene 2027.'},
+{t:'Jefe/a Depto. Fiscalización de Agentes Especiales',o:'Servicio Nacional de Aduanas',a:P,r:'valparaiso',w:'Valparaíso',c:'2026-12-15',ct:'15 dic, 23:59',l:[['Empleos Públicos','https://www.empleospublicos.cl']],by:'Pedro E. T.',f:'2 dic',n:'Grado 5, renta bruta $4.845.055. También se puede postular en papel en la OIRS, Sotomayor 60.'},
+{t:'Jefe/a Depto. Fiscalización de Drogas y Delitos Conexos',o:'Servicio Nacional de Aduanas',a:P,r:'valparaiso',w:'Valparaíso',c:'2026-12-15',ct:'15 dic, 23:59',l:[['Empleos Públicos','https://www.empleospublicos.cl']],by:'Pedro E. T.',f:'2 dic',n:'Grado 4, renta bruta $5.091.482.'},
+{t:'Encargado/a de Comunicaciones y Alianzas',o:'Fundación Legado Chile',a:C,r:'loslagos',w:'Provincia de Llanquihue',c:'2026-12-15',ct:'15 dic',l:[['Aviso','https://lnkd.in/p/eFJtT-dC']],by:'Fabián Ilich',f:'4 dic',n:'Mínimo 3 años de experiencia; residencia en la provincia de Llanquihue.'},
+{t:'Planta Especial media jornada, Psicología Clínica Infanto-Juvenil',o:'Escuela de Psicología UC',a:S,r:'rm',w:'Santiago',c:'2027-03-01',ct:'1 mar 2027',l:[['Postular','https://lnkd.in/dWqbQBpb'],['Aviso','https://lnkd.in/p/e8Gd_-QZ']],by:'Fabián Ilich',f:'3 dic'},
+{t:'Ingeniero/a en Prevención de Riesgos, faena minera',o:'Sodexo Chile',a:PR,r:'antofagasta',w:'Antofagasta (residencia excluyente)',k:'Patricio.Arevalo@sodexo.com',by:'Carolina Seitz',f:'2 dic',n:'3 años en el cargo y minería, turno 5x2. Asunto: cargo y ciudad.'},
+{t:'Asesor/a o Técnico/a en Prevención de Riesgos (SSOMA)',o:'Allgroup International',a:PR,r:'tarapaca',w:'Alto Hospicio',k:'Solo WhatsApp: +56 9 6122 1918',by:'lian',f:'3 dic',n:'42 horas, lunes a viernes, ingreso inmediato.'},
+{t:'Líder SSOMA, APR, Encargado/a de Calidad y Supervisor/a Eléctrico/a',o:'Contratista minero',a:PR,r:'nacional',w:'Minería',k:'JLamas@jej.cl · +56 9 9037 8432 (Jorge Lamas)',by:'Jorge G Z',f:'3 dic',n:'Rentas líquidas: $3.000.000 / $2.700.000 / $2.200.000 / $2.100.000.'},
+{t:'Profesional residente, remodelación del Colegio Alemán',o:'',a:TE,r:'coquimbo',w:'La Serena',k:'Escribir por interno a Jorge G Z',by:'Jorge G Z',f:'2 dic',n:'Ingeniero/a constructor/a o constructor/a civil. 6 meses.'},
+{t:'Geógrafo/a, sociólogo/a, ing. informático/a y otros (PLADECO Río Verde)',o:'Confín Estudio',a:TE,r:'magallanes',w:'Región de Magallanes',l:[['Subir CV',CF+'magallanes']],by:'Camilo Riffo y Matías Delpiano',f:'2–3 dic'},
+{t:'Geógrafo/a, sociólogo/a o antropólogo/a, TS o psicólogo/a, ing. civil, arquitecto/a (PRC)',o:'Confín Estudio',a:TE,r:'aysen',w:'Región de Aysén, idealmente residentes',l:[['Subir CV',CF+'aysen']],by:'Camilo Riffo',f:'2 dic'},
+{t:'Ingeniero/a civil, área sanitaria del PRC de Coyhaique',o:'Confín Estudio',a:TE,r:'aysen',w:'Coyhaique',l:[['Subir CV',CF+'civil']],by:'Camilo Riffo',f:'3 dic'},
+{t:'Ingeniero/a informático/a para un PLADECO',o:'Confín Estudio',a:TE,r:'nacional',l:[['Subir CV',CF+'informatico']],by:'Camilo Riffo',f:'3 dic'},
+{t:'Profesional con experiencia certificada en consultas indígenas',o:'Confín Estudio',a:TE,r:'nacional',l:[['Subir CV',CF+'consultas']],by:'Camilo Riffo',f:'4 dic'},
+{t:'Especialista de Desarrollo y Gestión Docente',o:'DUOC UC, Casa Central',a:T,r:'rm',w:'Providencia',l:[['Postular','https://empleos.duoc.cl/job/Providencia-Especialista-de-Desarrollo-y-Gesti%C3%B3n-Docente-Sant-7500662/1338657962/']],by:'Alexis de Ponson',f:'2 dic'},
+{t:'Coordinador/a de Bienestar Estudiantil',o:'DUOC UC',a:T,r:'rm',w:'Puente Alto',l:[['Postular','https://empleos.duoc.cl/job/Puente-Alto-Coordinador%28a%29-de-Bienestar-Estudiantil-Cord-8190777/1338664862/']],by:'Alexis de Ponson',f:'2 dic'},
+{t:'Coordinador/a de Desarrollo Laboral',o:'DUOC UC',a:T,r:'rm',w:'Cerrillos',l:[['Postular','https://empleos.duoc.cl/job/Cerrillos-Coordinador%28a%29-de-Desarrollo-Laboral-Sant-9240466/1338644962/']],by:'Alexis de Ponson',f:'2 dic'},
+{t:'Inspector/a de Patio y Psicólogo/a (44 h, año 2027)',o:'Liceo Bicentenario Amanda Labarca',a:T,r:'rm',w:'Vitacura',k:'curriculum@amandalabarca.cl (asunto: cargo)',l:[['Aviso','https://lnkd.in/p/eFFQDhkG']],by:'Fabián Ilich',f:'3 dic',n:'Inspector/a: capacitación en convivencia y mediación. Psicólogo/a: certificación WISC-V y ABAS-II.'},
+{t:'Profesor/a Maker (robótica, programación, 3D, Unity)',o:'School of Makers',a:T,r:'rm',w:'Chicureo y otros sectores de Santiago',k:'sebastianperrylh@gmail.com (comuna, tardes, especialidad)',l:[['Publicación','https://www.linkedin.com/feed/update/urn:li:activity:7501315742454255616']],by:'Rocío Arenas',f:'3 dic',n:'Tardes 15:30–18:30, 6 meses de experiencia con niños. Inglés nativo valorado.'},
+{t:'Base de datos: docentes de básica, psicólogo/a, fonoaudiólogo/a, TO, ed. diferencial y más',o:'Centro Educacional Alborada',a:T,r:'loslagos',w:'Ancud',k:'direccion@alboradancud.cl · miguel.zambrano@alboradancud.cl',by:'Oscar López',f:'2 dic',n:'Indicar en el asunto el área de interés.'},
+{t:'Docencia en la Facultad de Ingeniería y Arquitectura',o:'UNAP',a:T,r:'tarapaca',w:'Iquique',l:[['Publicación','https://www.instagram.com/p/DgdZW8IGFJy/']],by:'Alexia',f:'3 dic'},
+{t:'Subdirector/a de Planificación y Control de Gestión',o:'SLEP Barrancas',a:T,r:'rm',w:'Pudahuel',l:[['Publicación','https://www.linkedin.com/posts/goyarzunv_slepbarrancas-altadirecciaejnpaeqblica-educaciaejnpaeqblica-share-7533344020081557504-zFVk/']],by:'Gonzalo Oyarzún V.',f:'3 dic'},
+{t:'Docentes de educación digital',o:'',a:T,r:'nacional',l:[['Publicación','https://www.linkedin.com/posts/estamoscontratando-docentes-educaciaejndigital-share-7534226842367533056-Rgun']],by:'Oscar López',f:'3 dic'},
+{t:'Examinador/a ECEP 2026 y jefaturas de sede',o:'ECEP',a:T,r:'nacional',l:[['Sitio','https://ecep.ubix.cl/#inicio']],by:'Ignacio Caneo',f:'2 dic',n:'Examinador/a: mayor de 23 años. Jefe/a de sede pide título en administración o RR.HH.'},
+{t:'Profesional, Coordinación del Área de Seguimiento y Evaluación',o:'CMMEdu',a:T,r:'rm',by:'Seba Molina',f:'2–3 dic',n:'Sin link: el perfil vino como PDF en el chat.'},
+{t:'Tres cargos profesionales, Programa de Apoyo a la Salud Mental Infantil (PASMI)',o:'Proceso público',a:S,r:'valparaiso',w:'Región de Valparaíso',l:[['Empleos Públicos',EP+'95864']],by:'Camila Stuardo',f:'3 dic'},
+{t:'Jefatura Depto. Asesoría Jurídica (COD-028)',o:'Servicio de Salud Metropolitano Sur Oriente',a:P,r:'rm',l:[['Empleos Públicos',EP+'145380']],by:'Camila Stuardo',f:'3 dic'},
+{t:'Técnicos/as paramédicos/as',o:'Hospital Sótero del Río',a:S,r:'rm',w:'Puente Alto',l:[['Aviso','https://lnkd.in/p/dwf7zF3t']],by:'Camila Stuardo',f:'3 dic'},
+{t:'Químicos/as farmacéuticos/as y auxiliares de farmacia',o:'Darma Consultora (apertura de farmacias)',a:S,r:'ohiggins',w:'Rancagua y Pichilemu',k:'ruby.gonzalez@darmaconsultora.cl (cargo y ciudad)',by:'Karen Isabel',f:'3 dic'},
+{t:'Relator/a del área de la salud (capacitación en dupla)',o:'',a:S,r:'nacional',k:'Escribir por interno a Les',by:'Les',f:'3 dic',n:'5 años en APS o salud pública y 3 como docente o relator/a.'},
+{t:'Técnicos, talleristas, entrenadores, monitores, profesores y apoyo de salud 2027',o:"IND Región de O'Higgins",a:O,r:'ohiggins',l:[['Formulario','https://forms.gle/FqDLhT3LhRZiSqmt8']],by:'Nolbert',f:'3 dic'},
+{t:'Encargado/a de Comunicaciones',o:'Centro de Ecología Aplicada',a:C,r:'rm',w:'Santiago',l:[['Postular','https://personascea.buk.cl/seleccions/610fc8252ae54be260ff013f6e54f06d0592b74ad941fa520b50564e4fe1533fea25461828d6a42a4130df9680d1960ea44370815cba3affcf9580d118b6b0c7/postular?referrer=portal']],by:'Alexis de Ponson',f:'3 dic'},
+{t:'Director/a de Comunidad',o:'Fundación Huilo-Huilo',a:C,r:'losrios',l:[['Aviso','https://lnkd.in/p/dY4w-6QB']],by:'Alexis de Ponson',f:'4 dic'},
+{t:'Comunicaciones, empresa B',o:'',a:C,r:'nacional',l:[['Aviso','https://lnkd.in/p/dBH4zK5R']],by:'Seba Molina',f:'3 dic'},
+{t:'Comunicaciones y alianzas, empresa B',o:'',a:C,r:'nacional',l:[['Formulario','https://docs.google.com/forms/d/e/1FAIpQLScNvVX7E3Qbtu3ON3MpvsMtLLUXybj1yJFME0QhxJUQPWOL3w/viewform'],['Publicación','https://www.linkedin.com/posts/comunicaciones-alianzas-empresab-share-7534332753446785025-DC5d']],by:'Carolina Giaconi',f:'4 dic',n:'Podría ser la misma oferta que la anterior.'},
+{t:'Arquitecto/a, enero y febrero 2027 (full time)',o:'DESE UC',a:TE,r:'rm',w:'Providencia, presencial',k:'carolina.moya@uc.cl — asunto: Postulación Arquitecto/a Verano 2027',by:'Fernanda',f:'3 dic',n:'Revit, AutoCAD, SketchUp, Rhino. Enviar CV y portafolio.'},
+{t:'Cinco practicantes para distintas áreas',o:'Centro de Movilidad Sostenible',a:O,r:'nacional',l:[['Aviso','https://lnkd.in/p/d7F84ACk']],by:'Pau Coronado',f:'3 dic'},
+{t:'Asistente para el rubro gráfico',o:'',a:O,r:'nacional',k:'escritosdyf8y9@gmail.com',by:'lian',f:'2 dic',n:'Computación, diseño gráfico básico e impresiones. Sueldo mínimo.'},
+{t:'Técnico/a jurídico/a, semipresencial media jornada',o:'',a:O,r:'nacional',k:'Escribir por interno a Sebastián',by:'Sebastián',f:'2 dic'},
+{t:'Gerente de restaurant y gerente general de discoteque',o:'',a:O,r:'rm',w:'Vitacura (discoteque)',by:'Seba Molina',f:'2 dic',n:'Sin link: venían como imágenes en el chat.'},
+{t:'Anfitrión/a en el MIM',o:'Museo Interactivo Mirador',a:O,r:'rm',l:[['Publicación','https://www.instagram.com/p/DgdhSKqPOv4/']],by:'Caro de la P.',f:'2 dic'},
+{t:'Trabajos de temporada',o:'',a:O,r:'nacional',l:[['Publicación','https://www.instagram.com/p/DgOGhGAiuhO/']],by:'Caro de la P.',f:'2 dic'},
+{t:'Anuncio de Skillhub (proyectos adjudicados)',o:'Skillhub',a:O,r:'nacional',k:'isaac@skillhub.cl',by:'Isaac Retamal',f:'3 dic',n:'El detalle venía en una imagen. Aceptan CV aunque se cumpla parte del perfil.'},
+{t:'Audit Implementation and Governance Coordinator',o:'FCDO (Reino Unido)',a:AD,r:'rm',w:'Santiago',l:[['Postular','https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-2/user-10415494/spa-1/candidate/so/pm/4/pl/1/opp/27911-Audit-Implementation-and-Governance-Coordinator-Corporate-Services-BE-Santiago/en-GB']],by:'Alvaro Colli',f:'3 dic'},
+{t:'Auxiliar administrativo/a',o:'PNUD',a:AD,r:'nacional',l:[['Publicación','https://www.linkedin.com/posts/vacante-pnud-auxiliar-administrativo-share-7534271223027986433-lCDk/']],by:'Catalina',f:'3 dic'},
+{t:'Data Scientist',o:'',a:AD,r:'rm',l:[['LinkedIn','https://www.linkedin.com/jobs/view/4495965745/']],by:'Alexia',f:'4 dic'},
+{t:'Director/a de Análisis Institucional y Estudios',o:'',a:AD,r:'nacional',l:[['Aviso','https://lnkd.in/p/dX2uqVpV']],by:'Alexia',f:'4 dic'},
+{t:'Especialista en formulación de proyectos y optimización de procesos',o:'FAO',a:AD,r:'intl',l:[['Postular','https://fao.taleo.net/careersection/fao_external/jobdetail.ftl?job=2602400&lang=es']],by:'Juan Pablo',f:'4 dic'},
+{t:'Concurso de Alta Dirección Pública ADP-40394',o:'Servicio Civil',a:P,r:'nacional',l:[['Convocatoria','https://adp.serviciocivil.cl/concursos-spl/opencms/convocatoria/ADP-40394']],by:'Fabián Ilich',f:'3 dic'},
+{t:'Concurso Jefe/a de Departamento',o:'Empleos Públicos',a:P,r:'nacional',l:[['Convocatoria','https://www.empleospublicos.cl/pub/convocatorias/convpostularjefedpto.aspx?i=3566&c=4060&j=0&tipo=convpostularjefedpto']],by:'Chrispo',f:'3 dic'},
+{t:'Convocatoria en Empleos Públicos (aviso 145404)',o:'Empleos Públicos',a:P,r:'nacional',l:[['Convocatoria',EP+'145404']],by:'Mane',f:'3 dic'},
+{t:'Concurso planta profesional',o:'Municipalidad de Lo Barnechea',a:P,r:'rm',by:'Josefina',f:'3 dic',n:'Sin link: las bases (decreto del 26-11-2026) vinieron como PDF en el chat.'},
+{t:'Oferta en GEN Consultores',o:'GEN Consultores',a:O,r:'nacional',l:[['Ver cargo','https://next.emeral.cl/c/genconsultores/positions/1grpHQiS9W5c48oh9eVqfBVf']],by:'Mane',f:'2 dic'}
+];
+// links sin detalle: [url, quién, fecha, región, pista]
+const IG='https://www.instagram.com/p/',LI='https://lnkd.in/p/',FB='https://www.facebook.com/share/';
+const X=[[LI+'dbSpTV6u','lian','2 dic'],['https://www.linkedin.com/jobs/view/4494210262/','Carolina Seitz','2 dic'],[IG+'DgX_Cgfx7Hv/','Francisco Nomez','2 dic'],[IG+'Dfrlk-FlgvY/','Paola Chávez Madrid','2 dic','rm','Pirque'],[IG+'DgKezjEFzuD/','Caro de la P.','2 dic','rm','Santiago'],['https://cl.indeed.com/m/viewjob?jk=23756aee4148aec8','lian','2 dic'],['https://cl.indeed.com/m/viewjob?jk=dcce3656c713b736','lian','2 dic'],[FB+'1GKCpdEyU3/','lian','2 dic'],[IG+'DgdCTN9Ju44/','Cristina','2 dic'],[FB+'p/16UDRJ2i5EL/','Enrique Pizarro','3 dic'],['https://www.linkedin.com/posts/cargos-laborales-noviembre-ugcPost-7533918965291491328-W3hT','Carolina Giaconi','3 dic','nacional','Cargos laborales noviembre'],[FB+'p/1JLGxttXVU/','Enrique Pizarro','3 dic'],[LI+'esSwtZSZ','Fabián Ilich','3 dic','arica','Arica'],[IG+'DgfVyifhLYl/','Oscar López','3 dic'],[LI+'dWK6u7-V','Jose Marin','3 dic','nacional','Para el sur'],[FB+'p/1FaT28zHKa/','Enrique Pizarro','3 dic'],['https://www.linkedin.com/posts/oscar-lopez-aros_trabajo-ancud-share-7534318673604472832-KQhc','Oscar López','3 dic','loslagos','Ancud'],[IG+'DgfMHgHoj1A/','Gabriela Quilodrán','3 dic'],[LI+'djPMy4wD','Alvaro Colli','3 dic'],[IG+'DfzadiZDT6S/','Pablo Hernán','3 dic','coquimbo','La Serena'],[IG+'DgfciqjJ4l_/','Alexia','3 dic'],[IG+'Dgf3YbZIxuc/','Karen Isabel y Valentina','3 dic'],[IG+'DgauSrsR9df/','Lola','3 dic'],[IG+'DggQuaTGMyO/','Jaime Chamorro','3 dic'],[IG+'Dggc_XsjmWb/','SCB','4 dic'],[LI+'dU2yzRK5','Bruno Villalobos','4 dic'],[IG+'DgKloNlJT1_/','vale saavedra','4 dic'],[FB+'p/1HTop98qW8/','Enrique Pizarro','4 dic'],[FB+'p/19iLALFcXV/','Enrique Pizarro','4 dic'],[FB+'p/1R5asct4jM/','Enrique Pizarro','4 dic']];
+const RES=[['Banco de CV de Confín Estudio (licitaciones)',CF+'fa','Indicar región y comuna en el CV'],['Jobi Company, base de talento para jefaturas','https://app.betavalidatetalent.com/apply/87be5628-3a7a-493f-aae9-418f86335a83'],['Fiscalía de Chile (Ministerio Público)','https://fiscaliadechile.trabajando.cl/','Se renueva seguido'],['Empleos con Propósito','https://www.empleosconproposito.cl/','Permite alertas según perfil'],['Pegas con Sentido','https://www.pegasconsentido.cl/ofertas-laborales'],['Computrabajo, Iquique','https://cl.computrabajo.com/empleos-en-tarapaca-en-iquique'],['@buscotrabajo_chile en Instagram','https://www.instagram.com/buscotrabajo_chile'],['Consolidado de ofertas de Cintya (Google Sheets)','https://docs.google.com/spreadsheets/d/1lmuRuByPnTNnL33bwInuyA8xxWfxrMZM/edit','Marca en rojo lo que está por vencer'],['Becas Laborales 2026, Talento Digital','https://share.google/W2SZ1ZBC1BaRf85dj'],['Orientación laboral y talleres SENCE','https://sence.gob.cl/personas/talleres','CV, ATS y búsqueda laboral']];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RN=Object.fromEntries(R);
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dl=s=>Math.round((pd(s)-today)/864e5);
+const leftTxt=n=>n<0?'cerrado':n===0?'cierra hoy':n===1?'cierra mañana':'quedan '+n+' días';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const host=u=>{try{return new URL(u).hostname.replace('www.','')}catch(e){return 'link'}};
+
+const dated=D.filter(d=>d.c).sort((a,b)=>a.c.localeCompare(b.c));
+document.getElementById('stats').innerHTML=[[D.length,'avisos con detalle'],[dated.length,'con fecha de cierre'],[X.length,'links sin detalle'],[dated.filter(d=>{const n=dl(d.c);return n>=0&&n<=7}).length,'cierran en 7 días']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+
+document.getElementById('cal').innerHTML=dated.map(d=>{const n=dl(d.c),dt=pd(d.c);const cls=n<0?'past':n<=3?'urg':'';return `<li class="${cls}"><div class="d">${dt.getDate()} ${MES[dt.getMonth()]}<small>${dt.getFullYear()!==today.getFullYear()?dt.getFullYear():esc(d.ct.split(',')[1]||'').trim()}</small></div><div><h3>${esc(d.t)}</h3><p>${esc(d.o)}${d.w?' · '+esc(d.w):''} <span class="left">${leftTxt(n)}</span></p><p>${d.l.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(' · ')}</p></div></li>`}).join('');
+
+const st={q:'',a:'',r:''};
+const areas=[...new Set(D.map(d=>d.a))];
+const cnt={};for(const d of D)cnt[d.r]=(cnt[d.r]||0)+1;for(const x of X){const r=x[3]||'nacional';cnt[r]=(cnt[r]||0)+1}
+const mx=Math.max(...Object.values(cnt));
+const map=document.getElementById('map');
+const drawMap=()=>{map.innerHTML=R.map(([k,nm])=>`<button type="button" class="rg${k==='nacional'?' sep':''}" data-r="${k}" aria-pressed="${st.r===k}"><span>${esc(nm)}</span><span class="bar" style="width:${((cnt[k]||0)/mx*100).toFixed(1)}%"></span><span class="n">${cnt[k]||0}</span></button>`).join('')};
+const chips=document.getElementById('chips');
+const drawChips=()=>{chips.innerHTML=['Todas',...areas].map(a=>{const v=a==='Todas'?'':a;return `<button type="button" class="chip" data-a="${esc(v)}" aria-pressed="${st.a===v}">${esc(a)}</button>`}).join('')};
+
+const card=d=>{const n=d.c?dl(d.c):null;const due=d.c?`<span class="due ${n<=3?'urg':''}">Cierre: ${esc(d.ct)} · ${leftTxt(n)}</span>`:'<span class="due no">Cierre: no indicado en el chat</span>';
+return `<article class="card"><div class="meta"><span class="ar">${esc(d.a)}</span><span>${esc(RN[d.r])}${d.w?' · '+esc(d.w):''}</span></div><h3>${esc(d.t)}</h3>${d.o?`<div class="org">${esc(d.o)}</div>`:''}${d.n?`<p class="nt">${esc(d.n)}</p>`:''}${due}<div class="lk">${(d.l||[]).map(([t,u])=>`<a href="${esc(u)}">${esc(t)} ↗</a>`).join('')}${d.k?`<span class="cp">${esc(d.k)}</span>`:''}</div><div class="meta" style="margin-top:6px"><span>Compartido por ${esc(d.by)}, ${esc(d.f)}</span></div></article>`};
+const xcard=x=>`<article class="card"><div class="meta"><span class="ar">Por revisar</span><span>${esc(RN[x[3]||'nacional'])}${x[4]?' · '+esc(x[4]):''}</span></div><div class="lk" style="margin-top:4px"><a href="${esc(x[0])}">Abrir en ${esc(host(x[0]))} ↗</a></div><div class="due no">Cierre: no indicado en el chat</div><div class="meta" style="margin-top:6px"><span>Compartido por ${esc(x[1])}, ${esc(x[2])}</span></div></article>`;
+
+const render=()=>{
+  const q=st.q.trim().toLowerCase();
+  const ok=d=>(!st.a||d.a===st.a)&&(!st.r||d.r===st.r)&&(!q||[d.t,d.o,d.w,d.n,d.k,d.a,RN[d.r],d.by].join(' ').toLowerCase().includes(q));
+  const L=D.filter(ok).sort((a,b)=>(a.c||'9').localeCompare(b.c||'9'));
+  const Y=X.filter(x=>!st.a&&(!st.r||(x[3]||'nacional')===st.r)&&(!q||[x[0],x[1],x[4],RN[x[3]||'nacional']].join(' ').toLowerCase().includes(q)));
+  document.getElementById('g1').innerHTML=L.length?L.map(card).join(''):'<p class="empty">Ningún aviso con esos filtros.</p>';
+  document.getElementById('g2').innerHTML=Y.length?Y.map(xcard).join(''):'<p class="empty">Ningún link sin detalle con esos filtros.</p>';
+  document.getElementById('cnt1').textContent=`${L.length} de ${D.length} avisos, primero los que tienen fecha de cierre.`;
+  drawMap();drawChips();
+};
+document.getElementById('res').innerHTML=RES.map(([t,u,n])=>`<li><a href="${esc(u)}">${esc(t)}</a>${n?` <span class="mut">— ${esc(n)}</span>`:''}</li>`).join('');
+map.addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;st.r=st.r===b.dataset.r?'':b.dataset.r;render();document.getElementById('g1').scrollIntoView({behavior:'smooth',block:'start'})});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.a=b.dataset.a;render()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+document.getElementById('clr').addEventListener('click',()=>{st.q='';st.a='';st.r='';document.getElementById('q').value='';render()});
+render();
+}
+</script>
+</body>
+</html>
