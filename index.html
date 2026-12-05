@@ -55,7 +55,7 @@ section>.wrap>h2{font-size:26px;margin-bottom:4px}
 .pr p{margin:0;font-size:15px}
 
 .cal{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.cal li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+.cal li{padding:12px 16px;border-top:1px solid var(--line)}
 .cal li:first-child{border-top:0}
 .cal .d{font:800 24px/1 "Bricolage Grotesque",sans-serif}
 .cal .d small{display:block;font:400 13px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-top:3px}
@@ -97,6 +97,19 @@ section>.wrap>h2{font-size:26px;margin-bottom:4px}
 .recursos li{margin:0 0 10px;break-inside:avoid}
 .recursos .t{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 
+.card{scroll-margin-top:calc(var(--fh,90px) + 14px)}
+.card.foco{outline:3px solid var(--acc);outline-offset:3px}
+.tag.nueva{background:#f7c600;color:#14213d}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.wa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.wa:hover{filter:brightness(1.1)}
+a.pr,a.cal-it{color:inherit;text-decoration:none;display:block}
+a.pr:hover h3,.cal a:hover h3{text-decoration:underline}
+.cal a.cal-it{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px}
+details.plegable>summary{cursor:pointer;font:600 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;list-style-position:inside}
+details.plegable[open]>summary{margin-bottom:10px}
+details.plegable>summary .mut{font:400 15px "Atkinson Hyperlegible",sans-serif}
+body.filtrando #sec-pronto,body.filtrando #sec-cal{display:none}
 footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -118,22 +131,6 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
   </div>
 </header>
 
-<section id="sec-pronto" hidden>
-  <div class="wrap">
-    <h2>Cierran pronto</h2>
-    <p class="sub">Cierran hoy, mañana o pasado mañana.</p>
-    <div class="pronto" id="pronto"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Calendario de cierres</h2>
-    <p class="sub">Solo los avisos que indican fecha. Los que ya cerraron no aparecen.</p>
-    <ul class="cal" id="cal"></ul>
-  </div>
-</section>
-
 <div class="filtros">
   <div class="wrap">
     <input id="q" type="search" placeholder="Buscar cargo, institución, ciudad…" aria-label="Buscar">
@@ -143,6 +140,24 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
     <button type="button" id="limpiar">Limpiar</button>
   </div>
 </div>
+
+<section id="sec-pronto" hidden>
+  <div class="wrap">
+    <h2>Cierran pronto</h2>
+    <p class="sub">Cierran hoy, mañana o pasado mañana. Toca una para ver la oferta completa.</p>
+    <div class="pronto" id="pronto"></div>
+  </div>
+</section>
+
+<section id="sec-cal">
+  <div class="wrap">
+    <details class="plegable">
+      <summary>Ver calendario de cierres <span class="mut" id="cal-n"></span></summary>
+      <p class="sub">Solo los avisos que indican fecha. Los que ya cerraron no aparecen. Toca uno para ver la oferta completa.</p>
+      <ul class="cal" id="cal"></ul>
+    </details>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -183,6 +198,19 @@ const enlazar = texto => esc(texto)
   .replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
   .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '$1<a href="mailto:$2">$2</a>');
 
+// Quita tildes para que "valparaiso" encuentre "Valparaíso"
+const normal = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Identificador estable de cada oferta, para links directos y compartir
+const idDe = o => 'o-' + [...(o.cargo + '|' + o.institucion + '|' + o.cierre)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+const esNueva = o => o.publicado && diasHasta(o.publicado) >= -2 && diasHasta(o.publicado) <= 0;
+const urlPagina = () => location.origin + location.pathname;
+function linkWhatsApp(o) {
+  const lineas = [o.cargo + (o.institucion ? ' – ' + o.institucion : '')];
+  if (o.lugar) lineas.push('Lugar: ' + o.lugar);
+  if (o.cierre) lineas.push('Cierre: ' + fechaCorta(o.cierre));
+  lineas.push('Más info: ' + urlPagina() + '#' + idDe(o));
+  return 'https://wa.me/?text=' + encodeURIComponent(lineas.join('\n'));
+}
 const hoy = new Date(); hoy.setHours(0,0,0,0);
 const fecha = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); };
 const diasHasta = iso => Math.round((fecha(iso) - hoy) / 864e5);
@@ -206,14 +234,15 @@ function tarjeta(o) {
     ? `<span class="cierre">Cierre: ${fechaCorta(o.cierre)} · ${textoQuedan(n)}</span>`
     : '<span class="cierre no">Cierre: no indicado</span>';
   const dato = (titulo, valor) => valor ? `<p class="dato"><b>${titulo}:</b> ${esc(valor)}</p>` : '';
-  return `<article class="card ${estado(o)}">
-    <div class="meta"><span class="tag">${esc(o.area)}</span>${regiones.map(r => `<span class="tag reg">${esc(r)}</span>`).join('')}</div>
+  return `<article class="card ${estado(o)}" id="${idDe(o)}">
+    <div class="meta">${esNueva(o) ? '<span class="tag nueva">Nueva</span>' : ''}<span class="tag">${esc(o.area)}</span>${regiones.map(r => `<span class="tag reg">${esc(r)}</span>`).join('')}</div>
     <h3>${esc(o.cargo)}</h3>
     ${o.institucion ? `<div class="org">${esc(o.institucion)}</div>` : ''}
     ${dato('Lugar', o.lugar)}${dato('Renta', o.renta)}${dato('Jornada', o.jornada)}${dato('Requisitos', o.requisitos)}
     ${cierre}
     ${o.postular ? `<div class="postular"><b>Cómo postular:</b> ${enlazar(o.postular)}</div>` : ''}
     ${o.publicado ? `<span class="pub">Publicado en el grupo el ${fechaCorta(o.publicado)}</span>` : ''}
+    <div class="acciones"><a class="wa" href="${linkWhatsApp(o)}" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
   </article>`;
 }
 
@@ -225,8 +254,8 @@ function pasaFiltro(o) {
   }
   if (!filtro.cerradas && estado(o) === 'cerrada') return false;
   if (filtro.q) {
-    const todo = [o.cargo, o.institucion, o.lugar, o.area, o.requisitos, o.postular, o.renta, o.regiones.join(' ')].join(' ').toLowerCase();
-    if (!todo.includes(filtro.q.toLowerCase().trim())) return false;
+    const todo = normal([o.cargo, o.institucion, o.lugar, o.area, o.requisitos, o.postular, o.renta, o.regiones.join(' ')].join(' '));
+    if (!normal(filtro.q).trim().split(/\s+/).every(p => todo.includes(p))) return false;
   }
   return true;
 }
@@ -235,6 +264,7 @@ function dibujarOfertas() {
   const lista = datos.ofertas.filter(pasaFiltro)
     .sort((a, b) => (a.cierre || '9999').localeCompare(b.cierre || '9999'));
   $('ofertas').innerHTML = lista.length ? lista.map(tarjeta).join('') : '<p class="vacio">No hay ofertas con esos filtros.</p>';
+  document.body.classList.toggle('filtrando', !!(filtro.q.trim() || filtro.area || filtro.region));
   $('cuenta').textContent = `Mostrando ${lista.length} de ${datos.ofertas.length}. Primero las que tienen fecha de cierre.`;
 }
 
@@ -244,8 +274,10 @@ function iniciar(d) {
     .sort((a, b) => a.cierre.localeCompare(b.cierre));
   const pronto = abiertas.filter(o => diasHasta(o.cierre) <= URGENTE);
 
+  $('cal-n').textContent = `(${abiertas.length})`;
   $('stats').innerHTML = [
     [d.ofertas.length, 'ofertas', ''],
+    [d.ofertas.filter(esNueva).length, 'nuevas en los últimos 3 días', ''],
     [abiertas.length, 'con fecha de cierre vigente', ''],
     [pronto.length, 'cierran en menos de 3 días', 'hot'],
     [d.links.length, 'links por revisar', ''],
@@ -253,15 +285,15 @@ function iniciar(d) {
 
   if (pronto.length) {
     $('sec-pronto').hidden = false;
-    $('pronto').innerHTML = pronto.map(o => `<div class="pr">
+    $('pronto').innerHTML = pronto.map(o => `<a class="pr" href="#${idDe(o)}" data-ir="${idDe(o)}">
       <div class="when">${textoQuedan(diasHasta(o.cierre))} · ${fechaCorta(o.cierre)}</div>
-      <h3>${esc(o.cargo)}</h3><p>${esc(o.institucion || o.lugar || '')}</p></div>`).join('');
+      <h3>${esc(o.cargo)}</h3><p>${esc(o.institucion || o.lugar || '')}</p></a>`).join('');
   }
 
   $('cal').innerHTML = abiertas.length ? abiertas.map(o => {
     const f = fecha(o.cierre), n = diasHasta(o.cierre);
-    return `<li class="${n <= URGENTE ? 'urg' : ''}"><div class="d">${f.getDate()} ${MESES[f.getMonth()]}<small>${textoQuedan(n)}</small></div>
-      <div><h3>${esc(o.cargo)}</h3><p>${esc([o.institucion, o.lugar].filter(Boolean).join(' · '))}</p></div></li>`;
+    return `<li class="${n <= URGENTE ? 'urg' : ''}"><a class="cal-it" href="#${idDe(o)}" data-ir="${idDe(o)}"><div class="d">${f.getDate()} ${MESES[f.getMonth()]}<small>${textoQuedan(n)}</small></div>
+      <div><h3>${esc(o.cargo)}</h3><p>${esc([o.institucion, o.lugar].filter(Boolean).join(' · '))}</p></div></a></li>`;
   }).join('') : '<li class="vacio">No hay cierres pendientes.</li>';
 
   const areas = [...new Set(d.ofertas.map(o => o.area))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -287,7 +319,31 @@ function iniciar(d) {
   $('pie').textContent = fa ? `Actualizado el ${fechaCorta(fa)} a las ${ha}.` : '';
 
   dibujarOfertas();
+  if (/^#o-[a-z0-9]+$/.test(location.hash)) irA(location.hash.slice(1));
 }
+
+// Lleva a una oferta: limpia filtros si la estaban ocultando, baja hasta ella y la resalta
+function irA(id) {
+  let el = document.getElementById(id);
+  if (!el) {
+    Object.assign(filtro, { q: '', area: '', region: '', cerradas: true });
+    $('q').value = ''; $('area').value = ''; $('region').value = ''; $('cerradas').checked = true;
+    dibujarOfertas();
+    el = document.getElementById(id);
+  }
+  if (!el) return;
+  document.documentElement.style.setProperty('--fh', document.querySelector('.filtros').offsetHeight + 'px');
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  document.querySelectorAll('.card.foco').forEach(c => c.classList.remove('foco'));
+  el.classList.add('foco');
+  history.replaceState(null, '', '#' + id);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-ir]');
+  if (!a) return;
+  e.preventDefault();
+  irA(a.dataset.ir);
+});
 
 $('q').addEventListener('input', e => { filtro.q = e.target.value; dibujarOfertas(); });
 $('area').addEventListener('change', e => { filtro.area = e.target.value; dibujarOfertas(); });
