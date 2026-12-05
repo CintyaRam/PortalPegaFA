@@ -110,6 +110,9 @@ details.plegable>summary{cursor:pointer;font:600 22px/1.2 "Bricolage Grotesque",
 details.plegable[open]>summary{margin-bottom:10px}
 details.plegable>summary .mut{font:400 15px "Atkinson Hyperlegible",sans-serif}
 body.filtrando #sec-pronto,body.filtrando #sec-cal{display:none}
+.sync{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:15px}
+.sync[hidden]{display:none}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#2ca55a}
 footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -126,6 +129,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 <header>
   <div class="wrap">
     <h1>Ofertas de pega FA</h1>
+    <p class="sync" id="sync" hidden></p>
     <p class="mut">Todas las ofertas compartidas en el grupo, ordenadas por fecha de cierre. Las que cierran en menos de 3 días salen en rojo. Si un aviso no trae fecha, revísala en el link antes de postular.</p>
     <div class="stats" id="stats"></div>
   </div>
@@ -317,6 +321,12 @@ function iniciar(d) {
 
   const [fa, ha] = (d.actualizado || '').split(' ');
   $('pie').textContent = fa ? `Actualizado el ${fechaCorta(fa)} a las ${ha}.` : '';
+  if (fa) {
+    const n = diasHasta(fa);
+    const cuando = n === 0 ? 'hoy' : n === -1 ? 'ayer' : `el ${fechaCorta(fa)}`;
+    $('sync').textContent = `Sincronizado con la planilla ${cuando} a las ${ha}`;
+    $('sync').hidden = false;
+  }
 
   dibujarOfertas();
   if (/^#o-[a-z0-9]+$/.test(location.hash)) irA(location.hash.slice(1));
