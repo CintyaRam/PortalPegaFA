@@ -113,6 +113,10 @@ body.filtrando #sec-pronto,body.filtrando #sec-cal{display:none}
 .sync{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:15px}
 .sync[hidden]{display:none}
 .sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#2ca55a}
+.atajos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.atajos a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:15px;text-decoration:none;overflow-wrap:normal}
+.atajos a:hover{background:var(--acc);color:#fff}
+section[id]{scroll-margin-top:calc(var(--fh,90px) + 8px)}
 footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -131,6 +135,12 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
     <h1>Ofertas de pega FA</h1>
     <p class="sync" id="sync" hidden></p>
     <p class="mut">Todas las ofertas compartidas en el grupo, ordenadas por fecha de cierre. Las que cierran en menos de 3 días salen en rojo. Si un aviso no trae fecha, revísala en el link antes de postular.</p>
+    <nav class="atajos" aria-label="Ir a">
+      <a href="#sec-cal" data-salto>Calendario de cierres</a>
+      <a href="#todas" data-salto>Todas las ofertas</a>
+      <a href="#sin-detalle" data-salto>Links sin descripción</a>
+      <a href="#recursos-sec" data-salto>Portales y recursos</a>
+    </nav>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -163,7 +173,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
   </div>
 </section>
 
-<section>
+<section id="todas">
   <div class="wrap">
     <h2>Todas las ofertas</h2>
     <p class="sub" id="cuenta"></p>
@@ -171,7 +181,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
   </div>
 </section>
 
-<section>
+<section id="sin-detalle">
   <div class="wrap">
     <h2>Links sin detalle</h2>
     <p class="sub">Publicaciones de Instagram, LinkedIn o Facebook que llegaron sin describir el cargo. Hay que abrirlas para ver de qué se trata.</p>
@@ -179,7 +189,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
   </div>
 </section>
 
-<section>
+<section id="recursos-sec">
   <div class="wrap">
     <h2>Portales, bancos de CV y recursos</h2>
     <ul class="recursos" id="recursos"></ul>
@@ -348,6 +358,20 @@ function irA(id) {
   el.classList.add('foco');
   history.replaceState(null, '', '#' + id);
 }
+// Atajos de arriba: abren el calendario si hace falta y bajan a la sección
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-salto]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  if (id === 'sec-cal') {
+    if (document.body.classList.contains('filtrando')) $('limpiar').click();
+    document.querySelector('#sec-cal details').open = true;
+  }
+  document.documentElement.style.setProperty('--fh', document.querySelector('.filtros').offsetHeight + 'px');
+  $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', '#' + id);
+});
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-ir]');
   if (!a) return;
