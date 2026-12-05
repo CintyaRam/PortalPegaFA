@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ofertas de pega FA</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -117,6 +119,8 @@ body.filtrando #sec-pronto,body.filtrando #sec-cal{display:none}
 .atajos a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:15px;text-decoration:none;overflow-wrap:normal}
 .atajos a:hover{background:var(--acc);color:#fff}
 section[id]{scroll-margin-top:calc(var(--fh,90px) + 8px)}
+.marca{display:flex;align-items:center;gap:18px}
+.marca img{width:clamp(64px,12vw,96px);height:auto;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #fff,0 2px 10px rgb(7 104 190 / .25)}
 footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -132,7 +136,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 
 <header>
   <div class="wrap">
-    <h1>Ofertas de pega FA</h1>
+    <div class="marca"><img src="logo.png" alt="Logo Ofertas de pega Frente Amplio" width="96" height="96"><h1>Ofertas de pega FA</h1></div>
     <p class="sync" id="sync" hidden></p>
     <p class="mut">Todas las ofertas compartidas en el grupo, ordenadas por fecha de cierre. Las que cierran en menos de 3 días salen en rojo. Si un aviso no trae fecha, revísala en el link antes de postular.</p>
     <nav class="atajos" aria-label="Ir a">
