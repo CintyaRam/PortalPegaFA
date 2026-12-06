@@ -1,11 +1,14 @@
 // Lee la planilla de Drive publicada en la web y la convierte en los mismos datos que tenía ofertas.json.
 // Si la planilla no responde, la página usa ofertas.json como respaldo.
 
-// Links CSV de cada pestaña de la planilla publicada (Archivo → Compartir → Publicar en la web)
+// Links CSV de cada pestaña de la planilla de Drive
+// La planilla tiene que estar compartida como "Cualquier persona con el enlace puede ver".
+const ID_PLANILLA = '1JTqt2oC6WFrEapUGp_Rf_5Z2RQj1PqlgMkbMk-MAwwk';
+const pestana = nombre => `https://docs.google.com/spreadsheets/d/${ID_PLANILLA}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(nombre)}`;
 const PLANILLA = {
-  ofertas: '',
-  recursos: '',
-  links: '',
+  ofertas: pestana('Ofertas'),
+  recursos: pestana('Portales y recursos'),
+  links: pestana('Links sin detalle'),
 };
 
 // Regiones de norte a sur, con palabras que aparecen en "Lugar" o "Institución"
