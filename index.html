@@ -335,12 +335,15 @@ function iniciar(d) {
     `<li><span class="t">${esc(r.tipo)}</span><br>${esc(r.que)}<br>${enlazar(r.link)}</li>`).join('');
 
   const [fa, ha] = (d.actualizado || '').split(' ');
-  $('pie').textContent = fa ? (d.enVivo ? 'Datos leídos en vivo desde la planilla de Drive.' : `Actualizado el ${fechaCorta(fa)} a las ${ha}.`) : '';
-  if (fa) {
+  $('pie').textContent = d.enVivo ? 'Datos leídos en vivo desde la planilla de Drive.' : fa ? `Actualizado el ${fechaCorta(fa)} a las ${ha}.` : '';
+  if (d.enVivo && !fa) {
+    $('sync').textContent = 'Conectado a la planilla: se actualiza sola';
+    $('sync').hidden = false;
+  } else if (fa) {
     const n = diasHasta(fa);
     const cuando = n === 0 ? 'hoy' : n === -1 ? 'ayer' : `el ${fechaCorta(fa)}`;
     $('sync').textContent = d.enVivo
-      ? `Conectado a la planilla: se actualiza sola · revisado ${cuando} a las ${ha}`
+      ? `Planilla actualizada ${cuando} a las ${ha} · la página se actualiza sola`
       : `Sincronizado con la planilla ${cuando} a las ${ha}`;
     $('sync').hidden = false;
   }

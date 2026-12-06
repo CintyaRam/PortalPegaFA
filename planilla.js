@@ -84,14 +84,22 @@ async function hoja(url) {
     .map(f => Object.fromEntries(cab.map((h, i) => [h, (f[i] ?? '').trim()])));
 }
 
+// Fecha de la última edición: la escribe un script de la planilla en la pestaña "Actualizado", celda B1
+async function fechaPlanilla() {
+  try {
+    const r = await fetch(pestana('Actualizado') + '&headers=0&range=B1', { cache: 'no-store' });
+    const t = (await r.text()).replace(/"/g, '').trim();
+    const m = t.match(/^(\d{4}-\d{2}-\d{2}) (\d{1,2}:\d{2})/);
+    return m ? `${m[1]} ${m[2].padStart(5, '0')}` : '';
+  } catch { return ''; }
+}
+
 async function cargarPlanilla() {
   if (!PLANILLA.ofertas) throw new Error('falta el link de la planilla');
-  const [ofertas, recursos, links] = await Promise.all([hoja(PLANILLA.ofertas), hoja(PLANILLA.recursos), hoja(PLANILLA.links)]);
-  const ahora = new Date();
-  const dos = n => String(n).padStart(2, '0');
+  const [ofertas, recursos, links, actualizado] = await Promise.all([hoja(PLANILLA.ofertas), hoja(PLANILLA.recursos), hoja(PLANILLA.links), fechaPlanilla()]);
   return {
     enVivo: true,
-    actualizado: `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())} ${dos(ahora.getHours())}:${dos(ahora.getMinutes())}`,
+    actualizado,
     ofertas: ofertas.filter(f => f['Cargo']).map(f => ({
       cierre: aISO(f['Cierre']),
       area: f['Área'] || 'Otros',
