@@ -1,0 +1,108 @@
+// Lee la planilla de Drive publicada en la web y la convierte en los mismos datos que tenía ofertas.json.
+// Si la planilla no responde, la página usa ofertas.json como respaldo.
+
+// Links CSV de cada pestaña de la planilla publicada (Archivo → Compartir → Publicar en la web)
+const PLANILLA = {
+  ofertas: '',
+  recursos: '',
+  links: '',
+};
+
+// Regiones de norte a sur, con palabras que aparecen en "Lugar" o "Institución"
+const REGIONES = [
+  ['Arica y Parinacota', ['arica', 'parinacota']],
+  ['Tarapacá', ['tarapaca', 'iquique', 'alto hospicio']],
+  ['Antofagasta', ['antofagasta', 'calama', 'chuquicamata']],
+  ['Atacama', ['atacama', 'copiapo']],
+  ['Coquimbo', ['coquimbo', 'la serena', 'ovalle']],
+  ['Valparaíso', ['valparaiso', 'vina del mar', 'el tabo', 'san antonio', 'quilpue']],
+  ['Metropolitana', ['santiago', ' rm', 'rm,', 'metropolitana', 'providencia', 'vitacura', 'pudahuel',
+    'puente alto', 'cerrillos', 'tiltil', 'chicureo', 'lo barnechea', 'nunoa',
+    'la granja', 'lampa', 'pirque', 'las condes', 'maipu', 'la florida']],
+  ["O'Higgins", ["o'higgins", 'ohiggins', 'rancagua', 'pichilemu']],
+  ['Maule', ['maule', 'talca', 'curico', 'linares']],
+  ['Ñuble', ['nuble', 'chillan']],
+  ['Biobío', ['biobio', 'concepcion', 'los angeles', 'talcahuano']],
+  ['La Araucanía', ['araucania', 'temuco', 'lautaro', 'villarrica', 'angol']],
+  ['Los Ríos', ['los rios', 'valdivia', 'huilo']],
+  ['Los Lagos', ['los lagos', 'puerto montt', 'pargua', 'ancud', 'chiloe', 'llanquihue', 'osorno', 'calbuco']],
+  ['Aysén', ['aysen', 'coyhaique']],
+  ['Magallanes', ['magallanes', 'punta arenas', 'rio verde', 'natales']],
+];
+
+const sinTildes = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+function adivinarRegiones(...textos) {
+  const junto = ' ' + sinTildes(textos.filter(Boolean).join(' ')) + ' ';
+  return REGIONES.filter(([, claves]) => claves.some(c => junto.includes(c))).map(([nombre]) => nombre);
+}
+
+// Lee CSV respetando comillas, comas y saltos de línea dentro de una celda
+function leerCSV(texto) {
+  const filas = []; let fila = []; let celda = ''; let comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"' && texto[i + 1] === '"') { celda += '"'; i++; }
+      else if (c === '"') comillas = false;
+      else celda += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ',') { fila.push(celda); celda = ''; }
+    else if (c === '\n') { fila.push(celda); filas.push(fila); fila = []; celda = ''; }
+    else if (c !== '\r') celda += c;
+  }
+  if (celda || fila.length) { fila.push(celda); filas.push(fila); }
+  return filas;
+}
+
+// Convierte fechas como 04-12-2026, 4/12/2026 o 2026-12-04 a 2026-12-04
+function aISO(t) {
+  t = String(t ?? '').trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
+  if (m) {
+    const y = m[3].length === 2 ? '20' + m[3] : m[3];
+    return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  return '';
+}
+
+async function hoja(url) {
+  if (!url) return [];
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('planilla ' + r.status);
+  const texto = await r.text();
+  if (/^\s*</.test(texto)) throw new Error('la planilla no devolvió CSV');
+  const [enc = [], ...resto] = leerCSV(texto);
+  const cab = enc.map(h => h.trim());
+  return resto
+    .filter(f => f.some(v => v.trim()))
+    .map(f => Object.fromEntries(cab.map((h, i) => [h, (f[i] ?? '').trim()])));
+}
+
+async function cargarPlanilla() {
+  if (!PLANILLA.ofertas) throw new Error('falta el link de la planilla');
+  const [ofertas, recursos, links] = await Promise.all([hoja(PLANILLA.ofertas), hoja(PLANILLA.recursos), hoja(PLANILLA.links)]);
+  const ahora = new Date();
+  const dos = n => String(n).padStart(2, '0');
+  return {
+    enVivo: true,
+    actualizado: `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())} ${dos(ahora.getHours())}:${dos(ahora.getMinutes())}`,
+    ofertas: ofertas.filter(f => f['Cargo']).map(f => ({
+      cierre: aISO(f['Cierre']),
+      area: f['Área'] || 'Otros',
+      cargo: f['Cargo'],
+      institucion: f['Institución / empresa'] || '',
+      lugar: f['Lugar'] || '',
+      renta: f['Renta'] || '',
+      jornada: f['Jornada / contrato'] || '',
+      requisitos: f['Requisitos clave'] || '',
+      postular: f['Cómo postular'] || '',
+      publicado: aISO(f['Publicado']),
+      regiones: adivinarRegiones(f['Lugar'], f['Institución / empresa']),
+    })),
+    recursos: recursos.map(f => ({ tipo: f['Tipo'] || '', que: f['Qué es'] || '', link: f['Link / contacto'] || '' })),
+    links: links.map(f => ({ publicado: aISO(f['Publicado']), link: f['Link'] || '', pista: f['Pista que venía en el mensaje'] || '' })),
+  };
+}

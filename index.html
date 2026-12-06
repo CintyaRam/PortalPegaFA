@@ -202,6 +202,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 
 <footer><div class="wrap" id="pie"></div></footer>
 
+<script src="planilla.js"></script>
 <script>
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -334,11 +335,13 @@ function iniciar(d) {
     `<li><span class="t">${esc(r.tipo)}</span><br>${esc(r.que)}<br>${enlazar(r.link)}</li>`).join('');
 
   const [fa, ha] = (d.actualizado || '').split(' ');
-  $('pie').textContent = fa ? `Actualizado el ${fechaCorta(fa)} a las ${ha}.` : '';
+  $('pie').textContent = fa ? (d.enVivo ? 'Datos leídos en vivo desde la planilla de Drive.' : `Actualizado el ${fechaCorta(fa)} a las ${ha}.`) : '';
   if (fa) {
     const n = diasHasta(fa);
     const cuando = n === 0 ? 'hoy' : n === -1 ? 'ayer' : `el ${fechaCorta(fa)}`;
-    $('sync').textContent = `Sincronizado con la planilla ${cuando} a las ${ha}`;
+    $('sync').textContent = d.enVivo
+      ? `Conectado a la planilla: se actualiza sola · revisado ${cuando} a las ${ha}`
+      : `Sincronizado con la planilla ${cuando} a las ${ha}`;
     $('sync').hidden = false;
   }
 
@@ -393,8 +396,12 @@ $('limpiar').addEventListener('click', () => {
   dibujarOfertas();
 });
 
-fetch('ofertas.json', { cache: 'no-store' })
-  .then(r => r.json())
+// Primero intenta leer la planilla en vivo; si falla, usa ofertas.json
+cargarPlanilla()
+  .catch(err => {
+    console.warn('No se pudo leer la planilla, uso ofertas.json:', err);
+    return fetch('ofertas.json', { cache: 'no-store' }).then(r => r.json());
+  })
   .then(iniciar)
   .catch(() => {
     $('ofertas').innerHTML = '<p class="vacio">No se pudo cargar ofertas.json. Si abriste el archivo directo desde tu compu, usa el servidor local que explica el README.</p>';
