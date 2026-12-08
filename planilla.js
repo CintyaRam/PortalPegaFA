@@ -3,7 +3,7 @@
 
 // Links CSV de cada pestaña de la planilla de Drive
 // La planilla tiene que estar compartida como "Cualquier persona con el enlace puede ver".
-const ID_PLANILLA = '1JTqt2oC6WFrEapUGp_Rf_5Z2RQj1PqlgMkbMk-MAwwk';
+const ID_PLANILLA = '1J3UIFhZ2Aw5zJjGRMX2CgA2TjgCgpl9FcCEMe-2Ntc8';
 const pestana = nombre => `https://docs.google.com/spreadsheets/d/${ID_PLANILLA}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(nombre)}`;
 const PLANILLA = {
   ofertas: pestana('Ofertas'),
