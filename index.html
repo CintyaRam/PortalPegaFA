@@ -321,9 +321,8 @@ function iniciar(d) {
   // Regiones en el orden en que aparecen en el JSON (de norte a sur según el script)
   const orden = ['Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','Metropolitana',"O'Higgins",'Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
   const usadas = new Set(d.ofertas.flatMap(o => o.regiones.length ? o.regiones : ['Sin región']));
-  // Regiones que siempre aparecen en el filtro, aunque todavía no tengan ofertas
-  const SIEMPRE = ['Ñuble', 'La Araucanía'];
-  const regiones = [...orden.filter(r => usadas.has(r) || SIEMPRE.includes(r)), ...(usadas.has('Sin región') ? ['Sin región'] : [])];
+  // Las 16 regiones aparecen siempre en el filtro, aunque todavía no tengan ofertas
+  const regiones = [...orden, ...(usadas.has('Sin región') ? ['Sin región'] : [])];
   $('region').innerHTML = '<option value="">Todas las regiones</option>' + regiones.map(r =>
     `<option value="${esc(r)}">${esc(r)}${usadas.has(r) ? '' : ' (aún sin ofertas)'}</option>`).join('');
 
