@@ -14,29 +14,32 @@ const PLANILLA = {
 // Regiones de norte a sur, con palabras que aparecen en "Lugar" o "Institución"
 const REGIONES = [
   ['Arica y Parinacota', ['arica', 'parinacota']],
-  ['Tarapacá', ['tarapaca', 'iquique', 'alto hospicio']],
-  ['Antofagasta', ['antofagasta', 'calama', 'chuquicamata']],
-  ['Atacama', ['atacama', 'copiapo']],
+  ['Tarapacá', ['tarapaca', 'iquique', 'alto hospicio', 'pozo almonte', 'tamarugal']],
+  ['Antofagasta', ['antofagasta', 'calama', 'chuquicamata', 'taltal']],
+  ['Atacama', ['atacama', 'copiapo', 'vallenar', 'huasco']],
   ['Coquimbo', ['coquimbo', 'la serena', 'ovalle']],
-  ['Valparaíso', ['valparaiso', 'vina del mar', 'el tabo', 'san antonio', 'quilpue']],
+  ['Valparaíso', ['valparaiso', 'vina del mar', 'el tabo', 'san antonio', 'quilpue', 'putaendo', 'los andes', 'calle larga', 'maitencillo', 'puchuncavi', 'zapallar']],
   ['Metropolitana', ['santiago', ' rm', 'rm,', 'metropolitana', 'providencia', 'vitacura', 'pudahuel',
     'puente alto', 'cerrillos', 'tiltil', 'chicureo', 'lo barnechea', 'nunoa',
-    'la granja', 'lampa', 'pirque', 'las condes', 'maipu', 'la florida']],
-  ["O'Higgins", ["o'higgins", 'ohiggins', 'rancagua', 'pichilemu']],
-  ['Maule', ['maule', 'talca', 'curico', 'linares']],
-  ['Ñuble', ['nuble', 'chillan']],
-  ['Biobío', ['biobio', 'concepcion', 'los angeles', 'talcahuano']],
+    'la granja', 'lampa', 'mapocho', 'cerro navia', 'quilicura', 'recoleta', 'quinta normal',
+    'san bernardo', 'pirque', 'el bosque', 'la pintana', 'huechuraba', 'talagante', 'penaflor', 'las condes', 'maipu', 'la florida']],
+  ["O'Higgins", ["o'higgins", 'ohiggins', 'rancagua', 'pichilemu', 'malloa']],
+  ['Maule', ['maule', 'talca', 'curico', 'linares', 'curepto']],
+  ['Ñuble', ['nuble', 'chillan', 'san carlos']],
+  ['Biobío', ['biobio', 'concepcion', 'los angeles', 'talcahuano', 'quilaco', 'santa barbara', 'mulchen']],
   ['La Araucanía', ['araucania', 'temuco', 'lautaro', 'villarrica', 'angol']],
-  ['Los Ríos', ['los rios', 'valdivia', 'huilo']],
-  ['Los Lagos', ['los lagos', 'puerto montt', 'pargua', 'ancud', 'chiloe', 'llanquihue', 'osorno', 'calbuco']],
-  ['Aysén', ['aysen', 'coyhaique']],
+  ['Los Ríos', ['los rios', 'valdivia', 'huilo', 'panguipulli', 'neltume']],
+  ['Los Lagos', ['los lagos', 'puerto montt', 'pargua', 'ancud', 'chiloe', 'llanquihue', 'osorno', 'calbuco', 'maullin', 'puerto varas', 'chonchi']],
+  ['Aysén', ['aysen', 'coyhaique', 'tortel']],
   ['Magallanes', ['magallanes', 'punta arenas', 'rio verde', 'natales']],
 ];
 
 const sinTildes = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 function adivinarRegiones(...textos) {
-  const junto = ' ' + sinTildes(textos.filter(Boolean).join(' ')) + ' ';
+  let junto = ' ' + sinTildes(textos.filter(Boolean).join(' ')) + ' ';
+  // San Pedro de Atacama queda en Antofagasta, no en la región de Atacama
+  junto = junto.replace(/san pedro de atacama/g, 'san pedro antofagasta');
   return REGIONES.filter(([, claves]) => claves.some(c => junto.includes(c))).map(([nombre]) => nombre);
 }
 
