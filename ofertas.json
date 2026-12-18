@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18 00:16",
+ "actualizado": "2026-12-18 00:22",
  "ofertas": [
   {
    "cierre": "2026-12-02",
@@ -250,6 +250,21 @@
    "requisitos": "",
    "postular": "Documentos a postulaciones@desammaullin.cl",
    "publicado": "2026-12-02",
+   "regiones": [
+    "Los Lagos"
+   ]
+  },
+  {
+   "cierre": "2026-12-10",
+   "area": "Educación",
+   "cargo": "Docentes de todas las asignaturas y educadoras de párvulos con dominio del inglés, año 2027",
+   "institucion": "Liceo Bicentenario Colegio Domingo Santa María",
+   "lugar": "Puerto Montt, Los Lagos",
+   "renta": "",
+   "jornada": "Año académico 2027",
+   "requisitos": "Dominio del inglés (educadoras)",
+   "postular": "CV con referencias a empleo@cdsm.cl",
+   "publicado": "2026-12-17",
    "regiones": [
     "Los Lagos"
    ]
@@ -522,6 +537,21 @@
    "requisitos": "Enseñanza media completa; experiencia en bodegas o frigoríficos; ERP básico; FIFO/FEFO",
    "postular": "Cierra a las 12:00. Formulario: https://forms.gle/EPs7xnVEv5WB3wix8. Dudas en OMIL Puerto Montt, Presidente Ibáñez 600, 2° piso, L-V 8:30 a 14:00",
    "publicado": "2026-12-11",
+   "regiones": [
+    "Los Lagos"
+   ]
+  },
+  {
+   "cierre": "2026-12-14",
+   "area": "Prevención de riesgos",
+   "cargo": "Profesional en Prevención de Riesgos (1 vacante, compra de servicios)",
+   "institucion": "Hospital de Ancud",
+   "lugar": "Ancud, Chiloé, Los Lagos",
+   "renta": "",
+   "jornada": "Compra de servicios",
+   "requisitos": "Ing. en Prevención de Riesgos (también con Calidad y Ambiente) o Ing. de Ejecución en Prevención de Riesgos",
+   "postular": "Licitación ID 2048-119-LE26 en www.mercadopublico.cl (cerraba a las 17:00)",
+   "publicado": "2026-12-17",
    "regiones": [
     "Los Lagos"
    ]
@@ -2272,6 +2302,36 @@
   },
   {
    "cierre": "",
+   "area": "Educación",
+   "cargo": "Profesores/as de Lenguaje (8° básico a 4° medio)",
+   "institucion": "Colegio Marista Santiago, Instituto Alonso de Ercilla",
+   "lugar": "Santiago, RM (Santo Domingo 2145)",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Profesor/a de Lenguaje en Media; 5 años en aula; experiencia como profe jefe/tutor; preparación PAES y SIMCE",
+   "postular": "CV a pcallejon@iaemaristas.cl",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Educación",
+   "cargo": "Docente de Educación General Básica, segundo ciclo (trabajo online 2027)",
+   "institucion": "Colegio Virtual Betel",
+   "lugar": "Puente Alto, RM (online)",
+   "renta": "",
+   "jornada": "Media jornada",
+   "requisitos": "",
+   "postular": "Postular en el link de la bio de Instagram @edutalentchile (edutalent.cl)",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
+   "cierre": "",
    "area": "Emprendimiento",
    "cargo": "Responsable de Emprendimiento, Centro de Emprendimiento Colbún – Angostura del Biobío",
    "institucion": "Tremuley",
@@ -2509,6 +2569,21 @@
    "publicado": "2026-12-07",
    "regiones": [
     "O'Higgins"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Ingeniería",
+   "cargo": "Ingeniero/a Civil Mecánico/a, diseño e integración de sistemas de baterías (proyecto CORFO 24EVDT-262322)",
+   "institucion": "E2Tech, Universidad de Santiago (USACH)",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Bases con funciones y requisitos en el documento de la convocatoria",
+   "postular": "CV a e2tech@usach.cl",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Metropolitana"
    ]
   },
   {
@@ -3593,6 +3668,21 @@
   },
   {
    "cierre": "",
+   "area": "Salud",
+   "cargo": "Psicólogo/a 2027 (escuelas de Castro, Quellón y Quinchao)",
+   "institucion": "Escuelas Hospitalarias Salomón",
+   "lugar": "Chiloé, Los Lagos",
+   "renta": "",
+   "jornada": "Jornada completa, 40 h, presencial repartido entre las tres escuelas",
+   "requisitos": "Experiencia o formación en convivencia educativa",
+   "postular": "CV con carta de recomendación y referencias a curriculum@escuelahospitalaria.cl, asunto \"Psicólogo/a Chiloé\"",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Los Lagos"
+   ]
+  },
+  {
+   "cierre": "",
    "area": "Sector público",
    "cargo": "Secretario/a Ejecutivo/a del Instituto Médico Legal Dr. Carlos Ybar (ADP)",
    "institucion": "Servicio Médico Legal",
@@ -3741,6 +3831,51 @@
    "postular": "https://americasolidaria.buk.cl/seleccions/6ee30707a4c849da871d7c17c691b36f8a88f5013c29ee6a35e36f5122e095ea560186db0051e6052fcb4c43adfea6bd48be281ca76eb8e525729bb479916327/postular?referrer=external",
    "publicado": "2026-12-17",
    "regiones": []
+  },
+  {
+   "cierre": "",
+   "area": "Social",
+   "cargo": "Sociólogo/a, área de Vinculación y Comunicaciones (institución importante de la ciudad)",
+   "institucion": "",
+   "lugar": "Antofagasta",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Metodologías cuanti y cualitativas; análisis de datos e indicadores; mapeo y gestión de stakeholders; vinculación territorial y participación ciudadana; trabajo en terreno",
+   "postular": "CV a karina.otero.g@gmail.com, asunto «Postulación Sociólogo/a»",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Antofagasta"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Social",
+   "cargo": "Psicólogo/a, acompañamiento terapéutico de niños, niñas y adolescentes y terapia familiar",
+   "institucion": "Fundación Paula Jaraquemada",
+   "lugar": "Osorno, Los Lagos",
+   "renta": "",
+   "jornada": "Jornada completa, 40 h",
+   "requisitos": "Psicólogo/a; ideal 1 año en niñez, vulneración de derechos y familia (no excluyente)",
+   "postular": "CV, carnet por ambos lados, certificado de antecedentes para fines especiales y de inhabilidades a direccionaftpfmulen@fpj.cl",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Los Lagos"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Social",
+   "cargo": "Encargado/a de Participación Ciudadana (reemplazo), proyecto DOH-MOP de agua potable rural Antihuala – Temuco Chico – La Araucana",
+   "institucion": "",
+   "lugar": "Los Álamos, Biobío",
+   "renta": "",
+   "jornada": "Del 4 al 31 de enero de 2027; L-J 08:00 a 18:00 y V 08:00 a 15:00",
+   "requisitos": "Profesional de ciencias sociales; 3 años desde la titulación en trabajo comunitario ligado a obras o proyectos (obligatorio); certificado de título con código de verificación",
+   "postular": "CV y certificado de título a hugo.cartes@ryq.cl o al +56 9 9943 6328",
+   "publicado": "2026-12-17",
+   "regiones": [
+    "Biobío"
+   ]
   },
   {
    "cierre": "",
