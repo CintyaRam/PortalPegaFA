@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18 00:22",
+ "actualizado": "2026-12-21 14:12",
  "ofertas": [
   {
    "cierre": "2026-12-02",
@@ -437,6 +437,21 @@
    ]
   },
   {
+   "cierre": "2026-12-11",
+   "area": "Social",
+   "cargo": "Acreditador/a Socioeconómico/a, Trabajo Social (2 vacantes), beneficios de educación superior MINEDUC, Admisión 2027",
+   "institucion": "Universidad Mayor (convenio MINEDUC)",
+   "lugar": "Providencia, RM",
+   "renta": "",
+   "jornada": "L-V 09:00 a 17:30, 100% presencial, plazo fijo",
+   "requisitos": "Trabajador/a Social o Asistente Social; experiencia en acreditación socioeconómica de beneficios de educación superior (excluyente)",
+   "postular": "CV a acreditacion.mineduc@umayor.cl, asunto \"Postulación Acreditador/a Socioeconómico/a\". Se compartió el 19-12, pero el plazo decía 11-12",
+   "publicado": "2026-12-19",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
    "cierre": "2026-12-13",
    "area": "Educación",
    "cargo": "Docente de Administración Pública (aviso N°407)",
@@ -758,6 +773,35 @@
    ]
   },
   {
+   "cierre": "2026-12-21",
+   "area": "Ingeniería",
+   "cargo": "Profesionales para estudio de clima y eficiencia energética en edificaciones (casi todo a distancia)",
+   "institucion": "Confín Estudio",
+   "lugar": "A distancia",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Ing. civil, construcción, ing. ambiental, arquitectura, climatología, ciencias ambientales, geografía o planificación territorial; haber dirigido estudios del área desde 2016 (mín. 3) o trabajado en eficiencia energética o reglamentación térmica desde 2016 (mín. 1)",
+   "postular": "CV en https://confinestudio.cl/trabaja/?c=energia antes del lunes 21, o escribir por interno a quien lo publicó en el grupo (19-12, 17:54)",
+   "publicado": "2026-12-19",
+   "regiones": []
+  },
+  {
+   "cierre": "2026-12-21",
+   "area": "Planificación territorial",
+   "cargo": "Equipo para el plan regulador de Algarrobo: transporte, sanitaria, riesgos, análisis territorial o energía, EAE, participación ciudadana, cartografía y SIG",
+   "institucion": "Confín Estudio",
+   "lugar": "Algarrobo, Valparaíso (preferencia Valparaíso o RM)",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Transporte, sanitaria y riesgos: al menos 3 trabajos en planes reguladores o IPT. Resto: 5 años en el área. Título legalizado ante notario y certificados de trabajos firmados. Al 20-12 en la noche solo faltaban transporte y sanitaria",
+   "postular": "Cerraba el lunes 21 a las 11:00. CV en https://confinestudio.cl/trabaja/?c=algarrobo. Si ganan la licitación van a necesitar más gente de Algarrobo y alrededores",
+   "publicado": "2026-12-20",
+   "regiones": [
+    "Valparaíso",
+    "Metropolitana"
+   ]
+  },
+  {
    "cierre": "2026-12-23",
    "area": "Sector público",
    "cargo": "Jefatura del Departamento de Metodologías",
@@ -1025,6 +1069,19 @@
   },
   {
    "cierre": "",
+   "area": "Académico",
+   "cargo": "Docente de Ingeniería Informática",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/posts/andrea-rond%C3%B3n-174578149_docente-ingenieraeda-informaertica-share-7539431071772434432-vT9q",
+   "publicado": "2026-12-18",
+   "regiones": []
+  },
+  {
+   "cierre": "",
    "area": "Administración",
    "cargo": "Audit Implementation and Governance Coordinator",
    "institucion": "Embajada Británica (FCDO)",
@@ -1062,6 +1119,21 @@
    "requisitos": "Gestión de proyectos y conocimiento del ciclo de proyectos (TCP y TF)",
    "postular": "https://fao.taleo.net/careersection/fao_external/jobdetail.ftl?job=2602400&lang=es",
    "publicado": "2026-12-04",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Administración",
+   "cargo": "Asistente administrativo/a, empresa de transportes",
+   "institucion": "",
+   "lugar": "Maipú, RM",
+   "renta": "$700.000 líquidos",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/feed/update/urn:li:share:7539688469598539776/",
+   "publicado": "2026-12-18",
    "regiones": [
     "Metropolitana"
    ]
@@ -1227,6 +1299,19 @@
   },
   {
    "cierre": "",
+   "area": "Comercial",
+   "cargo": "Project Manager, Business Developer y Retail Media Account Manager (2 personas por cargo)",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "Experiencia en ecommerce o marketplaces (excluyente)",
+   "postular": "https://www.linkedin.com/jobs/view/4492451600/ · https://www.linkedin.com/jobs/view/4501056336/ · https://www.linkedin.com/jobs/view/4503276565/",
+   "publicado": "2026-12-21",
+   "regiones": []
+  },
+  {
+   "cierre": "",
    "area": "Comunicaciones",
    "cargo": "Encargado/a de Comunicaciones",
    "institucion": "Centro de Ecología Aplicada",
@@ -1357,6 +1442,19 @@
    "regiones": [
     "Los Lagos"
    ]
+  },
+  {
+   "cierre": "",
+   "area": "Comunicaciones",
+   "cargo": "Periodista Community Manager para agencia pequeña",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://lnkd.in/p/dZ-_5emV",
+   "publicado": "2026-12-19",
+   "regiones": []
   },
   {
    "cierre": "",
@@ -1571,6 +1669,21 @@
    "requisitos": "Ing. contable, contador/a auditor/a o afín; 5 años en análisis contable; F29, rendiciones, activo fijo, conciliación bancaria, NIIF",
    "postular": "CV con pretensiones de renta a palvear@grupointexa.cl",
    "publicado": "2026-12-16",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Cuidados",
+   "cargo": "Cuidador/a de adulta mayor",
+   "institucion": "",
+   "lugar": "La Florida, RM",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "Escribir por interno a quien lo publicó en el grupo (18-12, 17:49)",
+   "publicado": "2026-12-18",
    "regiones": [
     "Metropolitana"
    ]
@@ -2775,6 +2888,32 @@
   },
   {
    "cierre": "",
+   "area": "Marketing",
+   "cargo": "Brand Manager para agencia",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/jobs/view/4502001449/",
+   "publicado": "2026-12-18",
+   "regiones": []
+  },
+  {
+   "cierre": "",
+   "area": "Marketing",
+   "cargo": "Consultor/a para agencia creativa de publicidad",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/feed/update/urn:li:share:7539319387300925440/",
+   "publicado": "2026-12-18",
+   "regiones": []
+  },
+  {
+   "cierre": "",
    "area": "Medio ambiente",
    "cargo": "Encargado/a de Medio Ambiente",
    "institucion": "Vía OMIL Pirque",
@@ -3064,6 +3203,21 @@
   },
   {
    "cierre": "",
+   "area": "Minería",
+   "cargo": "Ingeniería en planificación estratégica de mina",
+   "institucion": "",
+   "lugar": "Santiago, RM",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://lnkd.in/p/dFb2WXM2",
+   "publicado": "2026-12-18",
+   "regiones": [
+    "Metropolitana"
+   ]
+  },
+  {
+   "cierre": "",
    "area": "Municipal",
    "cargo": "Apoyo Profesional, Depto. de Licitaciones",
    "institucion": "OMIL Lampa",
@@ -3330,6 +3484,19 @@
    "regiones": [
     "Metropolitana"
    ]
+  },
+  {
+   "cierre": "",
+   "area": "RRHH",
+   "cargo": "Analista Senior de Selección y Desarrollo Organizacional (inmobiliaria)",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/feed/update/urn:li:share:7539429711744163841/",
+   "publicado": "2026-12-18",
+   "regiones": []
   },
   {
    "cierre": "",
@@ -3683,6 +3850,19 @@
   },
   {
    "cierre": "",
+   "area": "Salud",
+   "cargo": "Psicólogo/a infanto-juvenil",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "Detalle en Instagram: https://www.instagram.com/p/DhFgLd6BFig/",
+   "publicado": "2026-12-18",
+   "regiones": []
+  },
+  {
+   "cierre": "",
    "area": "Sector público",
    "cargo": "Secretario/a Ejecutivo/a del Instituto Médico Legal Dr. Carlos Ybar (ADP)",
    "institucion": "Servicio Médico Legal",
@@ -3731,6 +3911,19 @@
    "requisitos": "",
    "postular": "https://sentinetchile.cl/sumate-a-sentinet/",
    "publicado": "2026-12-16",
+   "regiones": []
+  },
+  {
+   "cierre": "",
+   "area": "Servicios",
+   "cargo": "Estilista, atención de peluquería",
+   "institucion": "",
+   "lugar": "",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://lnkd.in/p/dRTXtVXE",
+   "publicado": "2026-12-18",
    "regiones": []
   },
   {
@@ -3875,6 +4068,21 @@
    "publicado": "2026-12-17",
    "regiones": [
     "Biobío"
+   ]
+  },
+  {
+   "cierre": "",
+   "area": "Social",
+   "cargo": "Asistente Social",
+   "institucion": "",
+   "lugar": "Osorno, Los Lagos",
+   "renta": "",
+   "jornada": "",
+   "requisitos": "",
+   "postular": "https://www.linkedin.com/feed/update/urn:li:share:7539377031189393409/",
+   "publicado": "2026-12-18",
+   "regiones": [
+    "Los Lagos"
    ]
   },
   {
@@ -4214,6 +4422,11 @@
    "tipo": "Portal",
    "que": "Bolsa Nacional de Empleo del Estado: subes tu CV y te sugiere ofertas",
    "link": "https://www.bne.gob.cl/home"
+  },
+  {
+   "tipo": "Listado",
+   "que": "Listado de ofertas laborales 8896, con link a cada aviso en los comentarios",
+   "link": "https://lnkd.in/p/gzrRuPWE"
   }
  ],
  "links": [
@@ -4615,6 +4828,36 @@
   {
    "publicado": "2026-12-17",
    "link": "https://www.instagram.com/p/DhECmj8E7pa/",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-18",
+   "link": "https://lnkd.in/p/d-_3Kv24",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-18",
+   "link": "https://lnkd.in/p/dCPN4BTM",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-19",
+   "link": "https://www.instagram.com/p/DhGSfIJvZg4/",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-19",
+   "link": "https://lnkd.in/p/dPYHazX9",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-20",
+   "link": "https://lnkd.in/p/dMVj4gEK",
+   "pista": ""
+  },
+  {
+   "publicado": "2026-12-21",
+   "link": "https://www.instagram.com/p/DhNkOSjRkFM/",
    "pista": ""
   }
  ]
